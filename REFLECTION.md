@@ -28,3 +28,22 @@ What happened: After migrating vendors and menus to Firestore, HomePage.jsx cras
 Cause: HomePage.jsx was trying to map over allItems / vendor.menu, which no longer existed on vendor documents because menus moved into a vendors/{vendorId}/menu subcollection.
 
 Fix: Updated src/services/recent.js and useRecentlyViewed.js to store the full item details (name, price, vendorId) directly inside recent/{uid} and read them via onSnapshot so HomePage.jsx no longer relies on a local allItems array.
+
+## Week 7
+
+1.  match /menu/{itemId} {
+    allow read: if true;
+    allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+    }
+
+This rule will control who can view and edit items in the shop's menu. allow read: if true; lets anyone, even guests who are not logged in, view the food items. allow write limits adding, editing, or deleting items to only two people: an admin (isAdmin()), or a logged-in user whose UID matches that shop's ownerUid. If a regular student or another shop owner tries to edit a menu item, both checks fail and Firestore blocks them.
+
+2. Users: Users can read their own profile and admins can read all profiles. New accounts can only create a 'student' profile for themselves, users can edit their own details without changing their role, and only admins can change roles or delete accounts.
+
+Vendors: Anyone can read approved stalls (approved == true), owners can also read their own unapproved stall and admins can see everything. Logged-in users can submit a new vendor application with approved == false, owners can update their own shop info without changing approved or ownerUid, and only admins can approve or delete stalls.
+
+Menu: Anyone can read menu items, while only the shop's owner or an admin can add, edit, or delete them.
+
+Orders: Only the student who ordered, the shop's owner, or an admin can read an order. Students can only create orders for themselves starting at 'Received', vendors can only update the status field on their own orders, and students can only change pickupTime or cancel while the order is still 'Received'.
+
+3. It is because hiding buttons or pages in React only hides them on the screen, it does not actually protect the database. Anyone can open the browser's developer console and run code like updateDoc() to change data directly without clicking any buttons.

@@ -52,3 +52,10 @@
   - Adjusted the `RecentlyViewed` integration so it preserved my existing `RecentlyViewed.jsx` chip layout (tracking both recently viewed `vendors` and `items`) instead of creating a brand-new `useRecent.js` hook and plain bullet list.
 - One thing the AI got wrong and how I fixed it:
   - When helping me wire up item tracking in `VendorPage.jsx`, the AI initially passed the prop as `onViewItem={addItem}` to `MenuList`, even though my `MenuList.jsx` expected the prop to be named `onView`. I fixed this by changing the prop in `VendorPage.jsx` to `onView={addItem}` so clicking menu items properly recorded them in `recent/{uid}`.
+
+## Week 8
+
+- Tool(s): Gemini
+- What I asked for: help setting up role routes in `App.jsx`, passing `vendorOwnerUid` in `orders.js` and `VendorPage.jsx`, writing `firestore.rules` (including the rule for `recent/{uid}`), and fixing a `Null value error` in the Rules Playground.
+- What I kept, changed or rejected, and why: I kept the role-based routing, order status logic, and security rules because they matched the lab requirements. I updated my vendor ID in `public/api/vendors.json` to remove spaces, re-seeded the database, and tested all roles and Rules Playground checks myself.
+- One thing the AI got wrong and how I fixed it: At first, the AI assumed my vendor document ID had no spaces (`2415719-fariss-cafe`), which caused a `Null value error` in the Rules Playground. I checked my Firestore Data tab, saw the space in `2415719-Fariss Cafe`, removed the space in `vendors.json`, and re-seeded the data.
